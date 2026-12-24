@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "changelog": ["@changesets/changelog-github", { "repo": "liamegan/SVGriddle" }],
+  "baseBranch": "main",
+  "access": "public",
+  "commit": false,
+  "updateInternalDependencies": "patch",
+  "ignore": []
+}

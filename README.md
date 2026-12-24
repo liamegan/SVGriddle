@@ -113,6 +113,10 @@ npm run docs:dev       # the docs site
 npm run docs:build     # fails on undocumented exports and dead links
 ```
 
+### Releases
+
+Run `npm run changeset` in any PR that changes the library, and commit the file it makes. Once that lands on `main`, a "chore: release packages" PR opens. Merging it publishes to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there are no tokens to manage.
+
 ## Licence
 
 MIT
