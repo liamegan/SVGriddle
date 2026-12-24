@@ -1,0 +1,61 @@
+{
+  "name": "svgriddle",
+  "version": "1.0.0",
+  "description": "Overlay square, triangular, hexagonal, concentric, polar or custom grids and get every enclosed cell as SVG paths, with joined-up strokes for pen plotters.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Liam Egan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liamegan/SVGriddle.git"
+  },
+  "keywords": [
+    "svg",
+    "grid",
+    "generative-art",
+    "pen-plotter",
+    "plotter",
+    "geometry",
+    "hexagonal",
+    "polar"
+  ],
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./types/index.d.ts",
+  "files": [
+    "src",
+    "types"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "check": "tsc --noEmit && npm test",
+    "types": "rm -rf types && tsc -p tsconfig.types.json",
+    "test": "vitest run",
+    "test:browser": "vitest --config vitest.browser.config.js",
+    "example": "node examples/node.js",
+    "docs:api": "typedoc --options docs/typedoc.json",
+    "docs:dev": "npm run docs:api && vitepress dev docs",
+    "docs:build": "npm run docs:api && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "prepack": "npm run types"
+  },
+  "dependencies": {
+    "wtc-math": "^1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/browser-preview": "^5.1.2",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typedoc-vitepress-theme": "^1.1.4",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
+  }
+}

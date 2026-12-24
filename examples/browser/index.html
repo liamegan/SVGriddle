@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SVGriddle: clickable cells</title>
+    <style>
+      body {
+        margin: 0;
+        background: #d9dde0;
+      }
+      svg {
+        display: block;
+        height: 100vh;
+        margin: auto;
+        background: #fff;
+        fill: none;
+        cursor: pointer;
+      }
+      .lines {
+        stroke: #8b939c;
+        stroke-width: 0.3;
+      }
+      .filled {
+        fill: #2b5fd9;
+        fill-rule: evenodd;
+      }
+    </style>
+    <!-- Serve this from the repo's root. Outside the repo, use the CDN URLs in the README. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "svgriddle": "../../src/index.js",
+          "wtc-math": "../../node_modules/wtc-math/dist/index.es.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <svg viewBox="0 0 210 297" role="img" aria-label="A grid whose cells fill when clicked">
+      <path class="filled" />
+      <path class="lines" />
+    </svg>
+    <script type="module">
+      import { combine, square, polar } from "svgriddle"
+
+      const grid = combine([square(), polar()], { width: 210, height: 297, margin: 15 })
+      const svg = document.querySelector("svg")
+      const filled = new Set()
+
+      svg.querySelector(".lines").setAttribute("d", grid.path())
+
+      svg.addEventListener("click", (event) => {
+        const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(
+          svg.getScreenCTM().inverse()
+        )
+        const cell = grid.cellAt(x, y)
+        if (!cell) return
+        if (!filled.delete(cell)) filled.add(cell)
+        svg
+          .querySelector(".filled")
+          .setAttribute("d", [...filled].map((c) => c.path()).join(""))
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "plugin": [
+    "typedoc-plugin-markdown",
+    "typedoc-vitepress-theme"
+  ],
+  "name": "SVGriddle",
+  "entryPoints": [
+    "../src/index.js"
+  ],
+  "tsconfig": "../tsconfig.json",
+  "out": "./api",
+  "docsRoot": "./",
+  "readme": "none",
+  "excludeExternals": true,
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "disableSources": false,
+  "gitRevision": "main",
+  "sourceLinkTemplate": "https://github.com/liamegan/SVGriddle/blob/{gitRevision}/{path}#L{line}",
+  "outputFileStrategy": "members",
+  "entryFileName": "index",
+  "hidePageHeader": true,
+  "hideBreadcrumbs": true,
+  "useCodeBlocks": true,
+  "parametersFormat": "table",
+  "interfacePropertiesFormat": "table",
+  "classPropertiesFormat": "table",
+  "typeDeclarationFormat": "table",
+  "enumMembersFormat": "table",
+  "propertyMembersFormat": "table",
+  "categorizeByGroup": false,
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": false
+  },
+  "sidebar": {
+    "autoConfiguration": true,
+    "format": "vitepress",
+    "pretty": true,
+    "collapsed": true
+  },
+  "tableColumnSettings": {
+    "hideSources": true,
+    "leftAlignHeaders": true
+  },
+  "pageTitleTemplates": {
+    "member": "{name}"
+  },
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": true
+  },
+  "treatValidationWarningsAsErrors": true,
+  "defaultCategory": "Other",
+  "intentionallyNotExported": [],
+  "excludeTags": [],
+  "externalSymbolLinkMappings": {
+    "wtc-math": {
+      "*": "https://wethegit.github.io/wtc-math/"
+    }
+  },
+  "intentionallyNotDocumented": [
+    "CustomGrid.__type.type",
+    "CustomGrid.__type.x",
+    "CustomGrid.__type.y"
+  ]
+}

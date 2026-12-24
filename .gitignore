@@ -1,0 +1,10 @@
+codepen_example
+
+node_modules
+*.tgz
+.vitest*
+types
+docs/api
+docs/.vitepress/cache
+docs/.vitepress/dist
+examples/*.svg
