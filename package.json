@@ -41,12 +41,17 @@
     "docs:dev": "npm run docs:api && vitepress dev docs",
     "docs:build": "npm run docs:api && vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "prepack": "npm run types"
+    "prepack": "npm run types",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only",
+    "release": "changeset publish"
   },
   "dependencies": {
     "wtc-math": "^1.5.0"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
     "@types/node": "^26.6.12",
     "@vitest/browser-preview": "^5.1.2",
     "typedoc": "^0.28.20",

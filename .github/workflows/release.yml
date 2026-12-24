@@ -1,0 +1,60 @@
+# npm trusts this file by name to publish svgriddle. If you rename it, update
+# the trusted publisher on npm as well.
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # Forks can't publish, so don't let them try
+    if: github.repository == 'liamegan/SVGriddle'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # npm advises against caching in release builds
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      # npm 11.5.1+ (bundled with Node 24) exchanges the OIDC token for
+      # trusted publishing itself, so no NPM_TOKEN secret is needed
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check
+        run: npm run check
+
+      - name: Create release pull request or publish
+        uses: changesets/action@v2
+        with:
+          github-token: ${{ github.token }}
+          version-script: npm run version-packages
+          publish-script: npm run release
+          commit-message: 'chore: release packages'
+          pr-title: 'chore: release packages'
+          create-github-releases: true
+          push-git-tags: true
+        env:
+          # Read by @changesets/changelog-github to link PRs and authors
+          GITHUB_TOKEN: ${{ github.token }}
